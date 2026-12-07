@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Activity Analytics Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="dashboardTitle">Daily Activity Dashboard</h1>
+      <p class="subtitle" id="dashboardSubtitle">Loading PythonMajor.xlsx...</p>
+    </div>
+    <div class="controls">
+      <label for="dayTypeFilter">Day Type:</label>
+      <select id="dayTypeFilter">
+        <option value="ALL">All Days</option>
+        <option value="Class Day">Class Day</option>
+        <option value="No-Class Day">No-Class Day</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid">
+      <div class="card kpi">
+        <span class="kpi-label">Logged Days</span>
+        <strong id="kpiDays">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Avg Sleep (min)</span>
+        <strong id="kpiSleep">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Avg Study (min)</span>
+        <strong id="kpiStudy">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Avg Coding (min)</span>
+        <strong id="kpiCoding">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Avg Fitness (min)</span>
+        <strong id="kpiFitness">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Avg Total Tracked</span>
+        <strong id="kpiTracked">0</strong>
+      </div>
+    </section>
+
+    <!-- Charts 1 to 6 -->
+    <section class="charts-grid">
+      <div class="card chart-card">
+        <h3>1. Distribution of Daily Study Minutes</h3>
+        <canvas id="chart1Histogram"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <h3>2. Average Daily Activity Minutes: Class Days vs. No-Class Days</h3>
+        <canvas id="chart2Bar"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <h3>3. Duration Spread & Quartiles Across Activities (Min / Q1 / Median / Q3 / Max)</h3>
+        <canvas id="chart3Spread"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <h3>4. Study vs. Coding Minutes by Energy Level</h3>
+        <canvas id="chart4Scatter"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <h3>5. Correlation Heatmap of Daily Time Allocation (Pearson r)</h3>
+        <div id="heatmapContainer" class="heatmap-wrapper"></div>
+      </div>
+
+      <div class="card chart-card">
+        <h3>6. Distribution of Days by Feeling and Satisfaction Level</h3>
+        <canvas id="chart6Countplot"></canvas>
+      </div>
+    </section>
+
+    <!-- Descriptive Statistics Table -->
+    <section class="card table-card">
+      <h3>Descriptive Statistics & IQR Outliers</h3>
+      <div class="table-wrapper">
+        <table id="statsTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Grouped Means by Day Type -->
+    <section class="card table-card">
+      <h3>Average Activity Minutes by Day Type</h3>
+      <div class="table-wrapper">
+        <table id="groupedTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Cleaned Daily Log Table -->
+    <section class="card table-card">
+      <h3>Cleaned Daily Log Records</h3>
+      <div class="table-wrapper">
+        <table id="dataTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
